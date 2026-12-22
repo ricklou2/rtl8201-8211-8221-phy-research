@@ -21,17 +21,19 @@ PHY 看起來很簡單，直到鏈路以錯誤速率起來、LED 不亮，或新
 
 ## 目錄內容
 
-| 路徑 | 晶片 | 線速 | 手冊行數 |
-|---|---|---|---|
-| `rtl8201cp/` | RTL8201CP | 10/100M | 457 行 |
-| `rtl8201f/` | RTL8201F | 10/100M | 688 行 |
-| `rtl8211e/` | RTL8211E | 10/100/1000M | 762 行 |
-| `rtl8211f/` | RTL8211F | 10/100/1000M | 788 行 |
-| `rtl8211fs/` | RTL8211FS | 10/100/1000M | 800 行 |
-| `rtl8221b/` | RTL8221B | 2.5G / 1G / 100M | 2440 行 |
-| `rtl8201-rtl8211-family-comparison.md` | 上述全部 | — | 231 行 |
+一份對比文件與六篇分晶片暫存器手冊均提供三種語言版本，點擊對應語言即可開啟：
 
-對比文件與全部六篇暫存器手冊（RTL8201CP、RTL8201F、RTL8211E、RTL8211F、RTL8211FS、RTL8221B）各有三個語言版本：不帶後綴的 `.md`（簡體）、`.en.md`（英文）、`.zh-Hant.md`（繁體）。
+| 文件（行數） | 簡體中文 | English | 繁體中文 |
+|---|---|---|---|
+| 家族對比（233） | [簡體中文](rtl8201-rtl8211-family-comparison.md) | [English](rtl8201-rtl8211-family-comparison.en.md) | [繁體中文](rtl8201-rtl8211-family-comparison.zh-Hant.md) |
+| RTL8201CP 暫存器手冊（459） | [簡體中文](rtl8201cp/rtl8201cp-register-manual.md) | [English](rtl8201cp/rtl8201cp-register-manual.en.md) | [繁體中文](rtl8201cp/rtl8201cp-register-manual.zh-Hant.md) |
+| RTL8201F 暫存器手冊（690） | [簡體中文](rtl8201f/rtl8201f-register-manual.md) | [English](rtl8201f/rtl8201f-register-manual.en.md) | [繁體中文](rtl8201f/rtl8201f-register-manual.zh-Hant.md) |
+| RTL8211E 暫存器手冊（764） | [簡體中文](rtl8211e/rtl8211e-register-manual.md) | [English](rtl8211e/rtl8211e-register-manual.en.md) | [繁體中文](rtl8211e/rtl8211e-register-manual.zh-Hant.md) |
+| RTL8211F 暫存器手冊（790） | [簡體中文](rtl8211f/rtl8211f-register-manual.md) | [English](rtl8211f/rtl8211f-register-manual.en.md) | [繁體中文](rtl8211f/rtl8211f-register-manual.zh-Hant.md) |
+| RTL8211FS 暫存器手冊（802） | [簡體中文](rtl8211fs/rtl8211fs-register-manual.md) | [English](rtl8211fs/rtl8211fs-register-manual.en.md) | [繁體中文](rtl8211fs/rtl8211fs-register-manual.zh-Hant.md) |
+| RTL8221B 暫存器手冊（2442） | [簡體中文](rtl8221b/rtl8221b-register-manual.md) | [English](rtl8221b/rtl8221b-register-manual.en.md) | [繁體中文](rtl8221b/rtl8221b-register-manual.zh-Hant.md) |
+
+不帶後綴的 `.md` 為簡體中文、`.en.md` 為英文、`.zh-Hant.md` 為繁體中文，每篇檔案頂部均有語言互跳連結。
 
 ## 家族對照表
 

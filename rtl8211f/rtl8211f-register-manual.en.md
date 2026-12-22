@@ -759,7 +759,7 @@ mdio eth1 read 0x01            # bit5=1 means complete
 ### 11.3 Force 100M full duplex
 
 ```bash
-mdio eth1 write 0x00 0x2100    # bit13=1，bit8=1，bit12=0
+mdio eth1 write 0x00 0x2100    # bit13=1, bit8=1, bit12=0
 ```
 
 ### 11.4 Configure RGMII TX/RX delay

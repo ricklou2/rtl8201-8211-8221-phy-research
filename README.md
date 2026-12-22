@@ -23,17 +23,19 @@ registers that actually control the analog side.
 
 ## What's inside
 
-| Path | Chip | Line speed | Manual |
-|---|---|---|---|
-| `rtl8201cp/` | RTL8201CP | 10/100M | 457 lines |
-| `rtl8201f/` | RTL8201F | 10/100M | 688 lines |
-| `rtl8211e/` | RTL8211E | 10/100/1000M | 762 lines |
-| `rtl8211f/` | RTL8211F | 10/100/1000M | 788 lines |
-| `rtl8211fs/` | RTL8211FS | 10/100/1000M | 800 lines |
-| `rtl8221b/` | RTL8221B | 2.5G / 1G / 100M | 2,440 lines |
-| `rtl8201-rtl8211-family-comparison.md` | all of the above | — | 231 lines |
+One comparison document and six per-chip register manuals, each available in three languages. Click a language to open it:
 
-The comparison document and all six register manuals (RTL8201CP, RTL8201F, RTL8211E, RTL8211F, RTL8211FS and RTL8221B) ship in three languages each: the bare `.md` (简体中文), `.en.md` (English) and `.zh-Hant.md` (繁體中文).
+| Document (lines) | 简体中文 | English | 繁體中文 |
+|---|---|---|---|
+| Family comparison (233) | [简体中文](rtl8201-rtl8211-family-comparison.md) | [English](rtl8201-rtl8211-family-comparison.en.md) | [繁體中文](rtl8201-rtl8211-family-comparison.zh-Hant.md) |
+| RTL8201CP register manual (459) | [简体中文](rtl8201cp/rtl8201cp-register-manual.md) | [English](rtl8201cp/rtl8201cp-register-manual.en.md) | [繁體中文](rtl8201cp/rtl8201cp-register-manual.zh-Hant.md) |
+| RTL8201F register manual (690) | [简体中文](rtl8201f/rtl8201f-register-manual.md) | [English](rtl8201f/rtl8201f-register-manual.en.md) | [繁體中文](rtl8201f/rtl8201f-register-manual.zh-Hant.md) |
+| RTL8211E register manual (764) | [简体中文](rtl8211e/rtl8211e-register-manual.md) | [English](rtl8211e/rtl8211e-register-manual.en.md) | [繁體中文](rtl8211e/rtl8211e-register-manual.zh-Hant.md) |
+| RTL8211F register manual (790) | [简体中文](rtl8211f/rtl8211f-register-manual.md) | [English](rtl8211f/rtl8211f-register-manual.en.md) | [繁體中文](rtl8211f/rtl8211f-register-manual.zh-Hant.md) |
+| RTL8211FS register manual (802) | [简体中文](rtl8211fs/rtl8211fs-register-manual.md) | [English](rtl8211fs/rtl8211fs-register-manual.en.md) | [繁體中文](rtl8211fs/rtl8211fs-register-manual.zh-Hant.md) |
+| RTL8221B register manual (2,442) | [简体中文](rtl8221b/rtl8221b-register-manual.md) | [English](rtl8221b/rtl8221b-register-manual.en.md) | [繁體中文](rtl8221b/rtl8221b-register-manual.zh-Hant.md) |
+
+The bare `.md` is 简体中文, `.en.md` is English and `.zh-Hant.md` is 繁體中文; every file carries cross-links to the other two at the top.
 
 ## The family comparison sheet
 
