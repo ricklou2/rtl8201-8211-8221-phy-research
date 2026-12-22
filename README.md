@@ -25,15 +25,15 @@ registers that actually control the analog side.
 
 | Path | Chip | Line speed | Manual |
 |---|---|---|---|
-| `rtl8201cp/` | RTL8201CP | 10/100M | 342 lines |
-| `rtl8201f/` | RTL8201F | 10/100M | 524 lines |
-| `rtl8211e/` | RTL8211E | 10/100/1000M | 580 lines |
-| `rtl8211f/` | RTL8211F | 10/100/1000M | 613 lines |
-| `rtl8211fs/` | RTL8211FS | 10/100/1000M | 607 lines |
-| `rtl8221b/` | RTL8221B | 2.5G / 1G / 100M | 2,063 lines |
+| `rtl8201cp/` | RTL8201CP | 10/100M | 457 lines |
+| `rtl8201f/` | RTL8201F | 10/100M | 688 lines |
+| `rtl8211e/` | RTL8211E | 10/100/1000M | 762 lines |
+| `rtl8211f/` | RTL8211F | 10/100/1000M | 788 lines |
+| `rtl8211fs/` | RTL8211FS | 10/100/1000M | 800 lines |
+| `rtl8221b/` | RTL8221B | 2.5G / 1G / 100M | 2,440 lines |
 | `rtl8201-rtl8211-family-comparison.md` | all of the above | — | 231 lines |
 
-The comparison document ships in three languages: `rtl8201-rtl8211-family-comparison.md` (简体中文), `.en.md` (English) and `.zh-Hant.md` (繁體中文). The six per-chip register manuals are still Chinese only.
+The comparison document and the RTL8201CP register manual ship in three languages each: the bare `.md` (简体中文), `.en.md` (English) and `.zh-Hant.md` (繁體中文). The other five per-chip register manuals are still Chinese only.
 
 ## The family comparison sheet
 
