@@ -33,7 +33,7 @@ registers that actually control the analog side.
 | `rtl8221b/` | RTL8221B | 2.5G / 1G / 100M | 2,440 lines |
 | `rtl8201-rtl8211-family-comparison.md` | all of the above | — | 231 lines |
 
-The comparison document and the RTL8201CP, RTL8201F, RTL8211E, RTL8211F and RTL8211FS register manuals ship in three languages each: the bare `.md` (简体中文), `.en.md` (English) and `.zh-Hant.md` (繁體中文). The RTL8221B manual is still Chinese only.
+The comparison document and all six register manuals (RTL8201CP, RTL8201F, RTL8211E, RTL8211F, RTL8211FS and RTL8221B) ship in three languages each: the bare `.md` (简体中文), `.en.md` (English) and `.zh-Hant.md` (繁體中文).
 
 ## The family comparison sheet
 

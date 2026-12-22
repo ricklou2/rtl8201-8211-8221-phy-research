@@ -31,7 +31,7 @@ PHY 看起來很簡單，直到鏈路以錯誤速率起來、LED 不亮，或新
 | `rtl8221b/` | RTL8221B | 2.5G / 1G / 100M | 2440 行 |
 | `rtl8201-rtl8211-family-comparison.md` | 上述全部 | — | 231 行 |
 
-對比文件與 RTL8201CP、RTL8201F、RTL8211E、RTL8211F、RTL8211FS 暫存器手冊各有三個語言版本：不帶後綴的 `.md`（簡體）、`.en.md`（英文）、`.zh-Hant.md`（繁體）。RTL8221B 手冊目前仍是中文。
+對比文件與全部六篇暫存器手冊（RTL8201CP、RTL8201F、RTL8211E、RTL8211F、RTL8211FS、RTL8221B）各有三個語言版本：不帶後綴的 `.md`（簡體）、`.en.md`（英文）、`.zh-Hant.md`（繁體）。
 
 ## 家族對照表
 

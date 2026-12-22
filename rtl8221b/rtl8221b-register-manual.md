@@ -1,3 +1,7 @@
+> [English](rtl8221b-register-manual.en.md) · [**简体中文**](rtl8221b-register-manual.md) · [繁體中文](rtl8221b-register-manual.zh-Hant.md)
+
+> [English](rtl8221b-register-manual.en.md) · [**简体中文**] · [繁體中文](rtl8221b-register-manual.zh-Hant.md)
+
 ## 目录
 
 1. [概述与固件](#1-概述与固件)
