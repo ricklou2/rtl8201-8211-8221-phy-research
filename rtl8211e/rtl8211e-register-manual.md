@@ -1,3 +1,5 @@
+> [English](rtl8211e-register-manual.en.md) · [**简体中文**] · [繁體中文](rtl8211e-register-manual.zh-Hant.md)
+
 ## 目录
 
 1. [概述与固件](#1-概述与固件)
