@@ -1,4 +1,4 @@
-> [English](rtl8211f-register-manual.en.md) · [**简体中文**] · [繁體中文](rtl8211f-register-manual.zh-Hant.md)
+> [English](rtl8211f-register-manual.en.md) · [**简体中文**](rtl8211f-register-manual.md) · [繁體中文](rtl8211f-register-manual.zh-Hant.md)
 
 ## 目录
 

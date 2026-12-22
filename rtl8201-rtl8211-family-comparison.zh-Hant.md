@@ -1,4 +1,4 @@
-> [English](rtl8201-rtl8211-family-comparison.en.md) · [简体中文](rtl8201-rtl8211-family-comparison.md) · **繁體中文**
+> [English](rtl8201-rtl8211-family-comparison.en.md) · [简体中文](rtl8201-rtl8211-family-comparison.md) · [**繁體中文**](rtl8201-rtl8211-family-comparison.zh-Hant.md)
 
 ## 1. 一分鐘看懂命名
 
@@ -7,18 +7,18 @@
 ```
 RTL 8211 F S I  - VS  - CG
  │    │   │ │  │    │     └ 封裝環保屬性：CG = Green 無鉛環保封裝
- │    │   │ │  │    └ 封裝/功能版本代碼（VB / VL / VS）
+ │    │   │ │  │    └ 封裝/功能版本程式碼（VB / VL / VS）
  │    │   │ │  └ 溫度等級：I = Industrial 工業級；無 I = 商業級
  │    │   │ └ 子系列字母（與前面的 F 連寫，如 FS、FD、FI）
  │    │   └ 代次字母：B → C → D → E → F 逐代演進
- │    └ 基礎型號：8201 = 100M，8211 = 1G
+ │    └ 基礎型號：8201 = 百兆，8211 = 千兆
  └ Realtek 廠商標識
 ```
 
-— **基礎型號定速率**：`8201` 永遠是 100M，`8211` 永遠是 1G。
+— **基礎型號定速率**：`8201` 永遠是百兆，`8211` 永遠是千兆。
 — **數字後的字母定代次/子系列**：B、C、D、E、F 是迭代順序；再疊加 L / N / S / D / I 等子變體。
-— **短橫線後的代碼定封裝與功能**：`VB` / `VL` / `VS` 是封裝或功能版本；末尾 `CG` 表示無鉛環保。
-— **同一顆 die 可出多個料號**：差異主要在封裝、腳位數、供電方式（交換式穩壓器 vs LDO）、溫度等級、是否帶 PTP/SyncE，核心暫存器大體相容。
+— **短橫線後的程式碼定封裝與功能**：`VB` / `VL` / `VS` 是封裝或功能版本；末尾 `CG` 表示無鉛環保。
+— **同一顆 die 可出多個料號**：差異主要在封裝、腳位數、供電方式（開關電源 vs LDO）、溫度等級、是否帶 PTP/SyncE，核心暫存器大體相容。
 
 ---
 
@@ -36,21 +36,21 @@ RTL 8211 F S I  - VS  - CG
 | F | 第六代（當前主力） | RTL8201F、RTL8211F |
 | L | 精簡 / 低腳位 / 低電壓變體 | RTL8201BL、RTL8211CL、RTL8211E-VL；具體含義隨系列而定 |
 | N | 封裝/腳位變體 | RTL8211DN、RTL8201FN |
-| S | 子系列標識 | 與 F 連寫為 **FS**（新一代 1G，帶 SGMII/光纖） |
+| S | 子系列標識 | 與 F 連寫為 **FS**（新一代千兆，帶 SGMII/光纖） |
 | I | **Industrial 工業級** | RTL8211FI、RTL8211FSI；溫度範圍更寬，見 §2.3 |
-| D（F 系列專用） | **LDO 線性供電版本** | RTL8211**FD**：用 LDO；無 D 的 RTL8211F 用晶片內交換式穩壓器（Switching Regulator） |
+| D（F 系列專用） | **LDO 線性供電版本** | RTL8211**FD**：用 LDO；無 D 的 RTL8211F 用晶片內開關電源（Switching Regulator） |
 
 > 注意區分兩個 D：
-> — 作為**代次**的 D：RTL8211**D**N（第四代1G）。
+> — 作為**代次**的 D：RTL8211**D**N（第四代千兆）。
 > — 作為**供電方式**的 D：RTL8211F**D**（F 代的 LDO 版本，datasheet Ordering 明確標註 "LDO model"）。
 
-### 2.2 封裝 / 功能版本代碼（短橫線後，VB / VL / VS）
+### 2.2 封裝 / 功能版本程式碼（短橫線後，VB / VL / VS）
 
 | 代碼 | 含義 | 典型料號 |
 |------|------|------|
 | VB | 最常見的 **QFN 封裝**版本（標準 IO 電壓） | RTL8211E-VB、RTL8211F（40QFN）、RTL8201F-VB |
 | VL | **低電壓 / 不同 IO 電壓**版本 | RTL8211E-VL（1.5/1.8V IO，對應 VB 為 3.3/2.5V） |
-| VS | **FS 系列專用功能版本**：支援 PTP 精密時間協議（同時帶 SyncE），不是普通封裝代碼 | RTL8211FS-VS、RTL8211FSI-VS |
+| VS | **FS 系列專用功能版本**：支援 PTP 精密時間協議（同時帶 SyncE），不是普通封裝程式碼 | RTL8211FS-VS、RTL8211FSI-VS |
 | EG | E 代的 **64-pin QFN** 大封裝版本（VB 為 48-pin） | RTL8211EG-VB |
 
 ### 2.3 溫度等級與環保尾綴
@@ -64,11 +64,11 @@ RTL 8211 F S I  - VS  - CG
 
 ---
 
-## 3. RTL8201 100M家族（10/100M）
+## 3. RTL8201 百兆家族（10/100M）
 
 ### 3.1 家族總覽
 
-100M線分兩大階段：
+百兆線分兩大階段：
 — **早期 MII/SNI 階段**：RTL8201（初代）→ BL → CL/CP，LQFP 封裝，MAC 介面為 MII（或 SNI 精簡介面）。
 — **後期 MII/RMII 階段**：RTL8201F/FL/FN，改用 QFN/LQFP，MAC 介面增加 **RMII**，整合 WOL/EEE/auto-MDIX，PHY ID 統一為 0x001cc816。
 
@@ -76,7 +76,7 @@ RTL 8211 F S I  - VS  - CG
 
 | 料號 | PHY ID | 封裝 | MAC 介面 | LED | 關鍵特性 / 備註 |
 |------|--------|------|----------|-----|-----------------|
-| RTL8201（初代，含 RTL8201L） | 早期 ID | 48-pin LQFP | MII / SNI | — | 首代100M PHY |
+| RTL8201（初代，含 RTL8201L） | 早期 ID | 48-pin LQFP | MII / SNI | — | 首代百兆 PHY |
 | RTL8201BL | 早期 ID | 48-pin LQFP | MII / SNI | — | 與初代 pin-to-pin 相容 |
 | RTL8201CL | 早期 ID | LQFP | MII / SNI | — | 獨立 datasheet（約 39 頁） |
 | RTL8201CP | **0x00008201** | LQFP | MII / SNI | — | 帶 auto crossover；**OUI 與新款不同**，主線仍支援 |
@@ -90,7 +90,7 @@ RTL 8211 F S I  - VS  - CG
 
 — **RTL8201F**：32-pin QFN，最小，2 個網路狀態 LED。
 — **RTL8201FL**：48-pin LQFP（傳統鷗翼腳），2 LED；需要 LQFP 焊接/佈線時選它。
-— **RTL8201FN**：48-pin QFN，3 個網路狀態 LED，腳位最全；常與 1G RTL8211E 等做 co-layout（同一 PCB 焊墊可換焊不同 PHY）。
+— **RTL8201FN**：48-pin QFN，3 個網路狀態 LED，腳位最全；常與千兆 RTL8211E 等做 co-layout（同一 PCB 焊墊可換焊不同 PHY）。
 
 共同特性（datasheet Features）：
 — 支援 IEEE 802.3u（100Base-TX）/ 802.3（10Base-T），全/半雙工。
@@ -107,25 +107,25 @@ RTL 8211 F S I  - VS  - CG
 
 ---
 
-## 4. RTL8211 1G家族（10/100/1000M）
+## 4. RTL8211 千兆家族（10/100/1000M）
 
 ### 4.1 家族總覽與代際演進
 
 | 代次 | 代表料號 | PHY ID | 封裝 / 製程要點 |
 |------|----------|--------|-----------------|
-| 初代 | RTL8211 | 0x001cc910 | 早期1G |
+| 初代 | RTL8211 | 0x001cc910 | 早期千兆 |
 | 二代 | RTL8211B | 0x001cc912 | — |
 | 三代 | RTL8211C / CL | 0x001cc913 | C=64 QFN，CL=48 LQFP；**首次整合晶片內交換式穩壓器**，0.11µm |
 | 四代 | RTL8211DN | 0x001cc914 | — |
 | 五代 | RTL8211E / E-VL / EG | 0x001cc915 | 48 QFN（VB）/ 低電壓（VL）/ 64 QFN（EG），Rev 1.6 |
-| 六代 | RTL8211F / FD / FI / F-VD | 0x001cc916（F-VD 為 0x001cc878） | **40 QFN，55nm 新製程**；F=交換式穩壓器，FD=LDO，FI=工業級 |
+| 六代 | RTL8211F / FD / FI / F-VD | 0x001cc916（F-VD 為 0x001cc878） | **40 QFN，55nm 新製程**；F=開關電源，FD=LDO，FI=工業級 |
 | 新一代 | RTL8211FS / FSI / VS | 獨立 Rev 1.3 datasheet | 48 QFN；**新增 SGMII 與光纖模式**，VS 帶 PTP/SyncE |
 
 ### 4.2 完整變體對照表
 
 | 料號 | PHY ID | 封裝 | 供電方式 | 溫度 | 特殊功能 / 備註 |
 |------|--------|------|----------|------|-----------------|
-| RTL8211 | 0x001cc910 | — | — | 商業 | 初代1G |
+| RTL8211 | 0x001cc910 | — | — | 商業 | 初代千兆 |
 | RTL8211B | 0x001cc912 | — | — | 商業 | 第二代 |
 | RTL8211C | 0x001cc913 | 64-pin QFN | 晶片內交換式穩壓器 | 商業 | 三代，大封裝 |
 | RTL8211CL | 0x001cc913 | 48-pin LQFP | 晶片內交換式穩壓器 | 商業 | C 的 LQFP 精簡版 |
@@ -149,7 +149,7 @@ RTL 8211 F S I  - VS  - CG
 
 — **E-VB**：48-pin QFN，IO 電壓 3.3V/2.5V，最常用。
 — **E-VL**：48-pin QFN，IO 電壓降到 **1.5V/1.8V**，用於低電壓 MAC 介面場景；與 VB 的核心差異是供電/IO 電平。
-— **EG-VB**：**64-pin QFN**，封裝更大、引出更多腳位，功能擴充套件空間更大。
+— **EG-VB**：**64-pin QFN**，封裝更大、引出更多腳位，功能擴充空間更大。
 
 ### 4.4 F-VD 為什麼特殊（驅動裡的真實邏輯）
 
@@ -176,7 +176,7 @@ priv->has_phycr2 = !(phy_id == RTL_8211FVD_PHYID);
 
 — 封裝從 40-pin QFN 回到 **48-pin QFN**。
 — **新增 SGMII 序列 MAC 介面**（F 只有 RGMII/GMII），並支援 **SerDes / 光纖（Fiber）模式**，可做電口↔光口、SGMII↔RGMII 橋接。
-— **VS 版本新增 PTP 精密時間協議（IEEE 1588，硬體時間戳）與 SyncE 同步乙太網**；普通 FS 不帶，只有 VS 帶。datasheet 目錄裡 PTP 章節明確標註 "(RTL8211FS(I)-VS Only)"。
+— **VS 版本新增 PTP 精密時間協議（IEEE 1588，硬體時間戳）與 SyncE 同步乙太網路**；普通 FS 不帶，只有 VS 帶。datasheet 目錄裡 PTP 章節明確標註 "(RTL8211FS(I)-VS Only)"。
 — 仍保留 WOL、EEE、中斷、晶片內交換式穩壓器、RGMII 等 F 代特性。
 — 料號矩陣：FS / FSI（是否工業級）× 是否 VS（是否帶 PTP），共 4 個料號。
 
@@ -188,14 +188,14 @@ F 相對 E 不只是製程升級，部分暫存器位置和上電預設值發生
 
 | 專案 | RTL8211E | RTL8211F |
 |------|----------|----------|
-| 狀態暫存器 PHYSR1 | 頁內直接地址 0x11 | 遷移到 **page 0xA43、地址 0x1A** |
-| 中斷狀態 INSR | 地址 0x13 | 遷移到 **page 0xA43、地址 0x1D** |
+| 狀態暫存器 PHYSR1 | 頁內直接位址 0x11 | 遷移到 **page 0xA43、位址 0x1A** |
+| 中斷狀態 INSR | 位址 0x13 | 遷移到 **page 0xA43、位址 0x1D** |
 | 中斷使能 INER 上電預設 | 基本全開 | 預設**只使能 "PHY Register Accessible"**，其餘需手動開 |
-| 晶片內穩壓器 | 可按配置關閉 | **不可關閉**，上電時序要求改變 |
+| 晶片內穩壓器 | 可按設定關閉 | **不可關閉**，上電時序要求改變 |
 | 製程 | 較老 | 55nm，封裝縮到 40 QFN |
 
 — 含義：把 E 上的暫存器初始化程式碼直接搬到 F 可能失效，必須按新的分頁（page select 0x1F / 0x1E）重新定位。
-— F 系列常用分頁：`0xA43`（PHYCR/PHYSR/INSR）、`0xD04`（LED）、`0xD08`（RGMII TX/RX）、`0xD8A`（WOL）、`0xD8C`（實體地址）。
+— F 系列常用分頁：`0xA43`（PHYCR/PHYSR/INSR）、`0xD04`（LED）、`0xD08`（RGMII TX/RX）、`0xD8A`（WOL）、`0xD8C`（實體位址）。
 
 ---
 
@@ -203,9 +203,9 @@ F 相對 E 不只是製程升級，部分暫存器位置和上電預設值發生
 
 | PHY ID | 對應型號 | 驅動匹配方式 |
 |--------|----------|--------------|
-| 0x00008201 | RTL8201CP（老款100M） | EXACT |
-| 0x001cc816 | RTL8201F/FL/FN（100M） | EXACT |
-| 0x001cc910 | RTL8211（初代1G） | EXACT |
+| 0x00008201 | RTL8201CP（老款百兆） | EXACT |
+| 0x001cc816 | RTL8201F/FL/FN（百兆） | EXACT |
+| 0x001cc910 | RTL8211（初代千兆） | EXACT |
 | 0x001cc912 | RTL8211B | EXACT |
 | 0x001cc913 | RTL8211C / CL | EXACT |
 | 0x001cc914 | RTL8211DN | EXACT |
@@ -221,13 +221,13 @@ F 相對 E 不只是製程升級，部分暫存器位置和上電預設值發生
 
 ## 7. 選型決策速查
 
-— 只要**100M、板子空間極小**：RTL8201F（32 QFN）。
-— 100M但要**傳統 LQFP 易焊接**：RTL8201FL（48 LQFP）。
-— 100M且要**多 LED / 與1G料 co-layout**：RTL8201FN（48 QFN，3 LED）。
-— 1G、常規 RGMII、成本敏感：**RTL8211F（40 QFN，交換式穩壓器）**。
-— 1G、**怕交換式穩壓器噪聲/EMI**：RTL8211**FD**（LDO 版本）。
-— 1G、**寬溫工業環境**：帶 I 的 **FI / FDI**。
-— 1G、需要**低電壓 1.5/1.8V IO**：RTL8211E-**VL**。
-— 1G、需要**SGMII / 光纖 / 電口光口橋接**：**RTL8211FS**。
-— 1G、需要 **IEEE 1588 PTP 硬體時間戳 / SyncE**：RTL8211FS-**VS**（工業場景選 FSI-VS）。
+— 只要**百兆、板子空間極小**：RTL8201F（32 QFN）。
+— 百兆但要**傳統 LQFP 易焊接**：RTL8201FL（48 LQFP）。
+— 百兆且要**多 LED / 與千兆料 co-layout**：RTL8201FN（48 QFN，3 LED）。
+— 千兆、常規 RGMII、成本敏感：**RTL8211F（40 QFN，開關電源）**。
+— 千兆、**怕開關電源噪聲/EMI**：RTL8211**FD**（LDO 版本）。
+— 千兆、**寬溫工業環境**：帶 I 的 **FI / FDI**。
+— 千兆、需要**低電壓 1.5/1.8V IO**：RTL8211E-**VL**。
+— 千兆、需要**SGMII / 光纖 / 電口光口橋接**：**RTL8211FS**。
+— 千兆、需要 **IEEE 1588 PTP 硬體時間戳 / SyncE**：RTL8211FS-**VS**（工業場景選 FSI-VS）。
 — 老設計/老主機板上見到的：8201CP、8211B/C/DN 等，按 PHY ID 對號入座。

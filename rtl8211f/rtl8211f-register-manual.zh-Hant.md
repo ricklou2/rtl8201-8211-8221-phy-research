@@ -1,4 +1,4 @@
-> [English](rtl8211f-register-manual.en.md) · [简体中文](rtl8211f-register-manual.md) · [**繁體中文**]
+> [English](rtl8211f-register-manual.en.md) · [简体中文](rtl8211f-register-manual.md) · [**繁體中文**](rtl8211f-register-manual.zh-Hant.md)
 
 ## 目錄
 
@@ -12,7 +12,7 @@
 8. [測試模式與診斷](#8-測試模式與診斷)
 9. [上電時序與復位](#9-上電時序與復位)
 10. [暫存器位址速查表](#10-暫存器位址速查表)
-11. [設定範例（命令可直接貼上）](#11-設定範例命令可直接貼上)
+11. [設定示例（命令可直接貼上）](#11-設定示例命令可直接貼上)
 
 ---
 
@@ -20,13 +20,13 @@
 
 ### 1.1 晶片定位與變體
 
-RTL8211F 是 Realtek 1G PHY，55nm 製程，40-pin QFN，整合 10/100/1000M，支援 RGMII、自動協商、auto-MDIX、EEE、WOL、中斷。
+RTL8211F 是 Realtek 千兆 PHY，55nm 製程，40-pin QFN，整合 10/100/1000M，支援 RGMII、自動協商、auto-MDIX、EEE、WOL、中斷。
 
 | 料號 | 供電方式 | 溫度 | 備註 |
 |------|----------|------|------|
-| RTL8211F-CG | 晶片內開關穩壓器 | 商業 | 標準 |
+| RTL8211F-CG | 晶片內交換式穩壓器 | 商業 | 標準 |
 | RTL8211FD-CG | LDO 線性供電 | 商業 | 低噪聲 |
-| RTL8211FI-CG | 開關穩壓器 | 工業級 | 工業 |
+| RTL8211FI-CG | 交換式穩壓器 | 工業級 | 工業 |
 | RTL8211FDI-CG | LDO | 工業級 | 工業低噪聲 |
 | RTL8211F-VD | — | 商業 | 獨立 PHY ID，**缺 PHYCR2** |
 
@@ -419,7 +419,7 @@ mdio eth1 write 0x1f 0x0000
 | 1 | MDI Crossover Status | RO | 1 | 1=MDI，0=MDI 交叉 |
 | 0 | Jabber (Real Time) | RO | 0 | 1=實時 Jabber，0=無 |
 
-注：bit11 僅1G模式有效；bit8 在 10M 時指示裝置 EEE 能力。
+注：bit11 僅千兆模式有效；bit8 在 10M 時指示裝置 EEE 能力。
 
 ```bash
 mdio eth1 write 0x1f 0x0a43
@@ -652,7 +652,7 @@ mdio eth1 write 0x1f 0x0000
 
 ### 8.2 診斷計數
 
-— reg10 Idle Error Count：1G Idle 錯誤。
+— reg10 Idle Error Count：千兆 Idle 錯誤。
 — reg26 PHYSR：實時鏈路/速率/雙工/MDI 插拔/接收器狀態。
 — reg29 INSR：中斷事件鎖存。
 
@@ -673,7 +673,7 @@ mdio eth1 write 0x1f 0x0000
 
 ### 9.1 電源與穩壓器
 
-— 系統供 3.3V/1A；1.0V 核心由晶片內開關穩壓器（8211F/I）或 LDO（8211FD/I）產生，REG_OUT/LDO_OUT 只接 DVDD10/AVDD10，不對外供電。
+— 系統供 3.3V/1A；1.0V 核心由晶片內交換式穩壓器（8211F/I）或 LDO（8211FD/I）產生，REG_OUT/LDO_OUT 只接 DVDD10/AVDD10，不對外供電。
 — RGMII IO 標準 3.3V，支援 2.5/1.8/1.5V 降 EMI。
 
 ### 9.2 硬體復位（PHYRSTB）
@@ -736,7 +736,7 @@ mdio eth1 write 0x1f 0x0000
 
 ---
 
-## 11. 設定範例（命令可直接貼上）
+## 11. 設定示例（命令可直接貼上）
 
 ### 11.1 確認身份
 

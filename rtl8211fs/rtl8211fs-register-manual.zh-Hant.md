@@ -1,4 +1,4 @@
-> [English](rtl8211fs-register-manual.en.md) · [简体中文](rtl8211fs-register-manual.md) · [**繁體中文**]
+> [English](rtl8211fs-register-manual.en.md) · [简体中文](rtl8211fs-register-manual.md) · [**繁體中文**](rtl8211fs-register-manual.zh-Hant.md)
 
 ## 目錄
 
@@ -13,7 +13,7 @@
 9. [測試模式與診斷](#9-測試模式與診斷)
 10. [上電時序與復位](#10-上電時序與復位)
 11. [暫存器位址速查表](#11-暫存器位址速查表)
-12. [設定範例（命令可直接貼上）](#12-設定範例命令可直接貼上)
+12. [設定示例（命令可直接貼上）](#12-設定示例命令可直接貼上)
 
 ---
 
@@ -688,7 +688,7 @@ ptp_clkadj_mod：000 無功能，001 Direct Write（直接寫本地時間），0
 
 ### 10.1 電源
 
-— 系統供 3.3V/1A，晶片內開關穩壓器產生 1.0V；RGMII IO 預設 3.3V，支援 2.5/1.8/1.5V。
+— 系統供 3.3V/1A，晶片內交換式穩壓器產生 1.0V；RGMII IO 預設 3.3V，支援 2.5/1.8/1.5V。
 
 ### 10.2 硬體復位（PHYRSTB）
 
@@ -713,8 +713,8 @@ ptp_clkadj_mod：000 無功能，001 Direct Write（直接寫本地時間），0
 | 0x05 | ANLPAR | 對端能力 |
 | 0x06 | ANER | 協商擴充 |
 | 0x07/0x08 | ANNPTR/ANNPRR | 下一頁 |
-| 0x09 | GBCR | 1G控制 |
-| 0x0A | GBSR | 1G狀態 |
+| 0x09 | GBCR | 千兆控制 |
+| 0x0A | GBSR | 千兆狀態 |
 | 0x0D/0x0E | MACR/MAADR | MMD 間接 |
 | 0x0F | GBESR | 擴充狀態 |
 
@@ -750,7 +750,7 @@ ptp_clkadj_mod：000 無功能，001 Direct Write（直接寫本地時間），0
 
 ---
 
-## 12. 設定範例（命令可直接貼上）
+## 12. 設定示例（命令可直接貼上）
 
 ### 12.1 確認身份
 

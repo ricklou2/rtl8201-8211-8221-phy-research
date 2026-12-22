@@ -1,3 +1,5 @@
+> [**English**](rtl8201cp-register-manual.en.md) · [简体中文](rtl8201cp-register-manual.md) · [繁體中文](rtl8201cp-register-manual.zh-Hant.md)
+
 > [**English**] · [简体中文](rtl8201cp-register-manual.md) · [繁體中文](rtl8201cp-register-manual.zh-Hant.md)
 
 ## Contents
@@ -84,12 +86,12 @@ One MDIO frame is 64 MDC cycles, with fields in this order:
 Preconditions: the kernel has `CONFIG_MDIO_BUS` / mdio-netlink and the userspace `mdio` tool exists. Below, `eth1` is the netdev of the MAC and PHY address 0 is used as an example — substitute the real bus and PHYAD.
 
 ```bash
-# read a register (C22)
+# Read register (Clause 22)
 mdio eth1 read 0x00          # BMCR of PHY 0
 mdio eth1 read 0x01          # BMSR
 mdio eth1 read 0x10          # private register 16 (NSR)
 
-# write a register
+# Write register
 mdio eth1 write 0x00 0x1000  # BMCR, bit12=1 enables auto-negotiation
 mdio eth1 write 0x00 0x8000  # soft reset (bit15)
 ```

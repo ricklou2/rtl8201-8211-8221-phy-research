@@ -1,3 +1,5 @@
+> [**English**](rtl8201f-register-manual.en.md) · [简体中文](rtl8201f-register-manual.md) · [繁體中文](rtl8201f-register-manual.zh-Hant.md)
+
 > [**English**] · [简体中文](rtl8201f-register-manual.md) · [繁體中文](rtl8201f-register-manual.zh-Hant.md)
 
 ## Contents
@@ -657,7 +659,7 @@ mdio eth1 read 0x01            # bit5=1 means complete
 ### 10.4 Force 100M full duplex
 
 ```bash
-mdio eth1 write 0x00 0x3000    # bit13=1, bit12=0, bit8=1
+mdio eth1 write 0x00 0x3000    # bit13=1，bit12=0，bit8=1
 ```
 
 ### 10.5 Enable WOL

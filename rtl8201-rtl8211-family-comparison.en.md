@@ -1,3 +1,5 @@
+> [**English**](rtl8201-rtl8211-family-comparison.en.md) · [简体中文](rtl8201-rtl8211-family-comparison.md) · [繁體中文](rtl8201-rtl8211-family-comparison.zh-Hant.md)
+
 > **English** · [简体中文](rtl8201-rtl8211-family-comparison.md) · [繁體中文](rtl8201-rtl8211-family-comparison.zh-Hant.md)
 
 ## 1. Reading a part number in one minute
@@ -6,13 +8,13 @@ A full part number such as `RTL8211FSI-VS-CG` splits into three fields:
 
 ```
 RTL 8211 F S I  - VS  - CG
- │    │   │ │  │    │     └ Package / environmental suffix: CG = Green, lead-free
- │    │   │ │  │    └ Package or feature version code (VB / VL / VS)
- │    │   │ │  └ Temperature grade: I = Industrial; no I = Commercial
- │    │   │ └ Sub-series letter (written after F, e.g. FS, FD, FI)
- │    │   └ Generation letter: B → C → D → E → F, one generation at a time
- │    └ Base model: 8201 = 100M, 8211 = 1G
- └ Realtek vendor prefix
+ │    │   │ │  │    │     └ Package green attribute: CG = Green lead-free package
+ │    │   │ │  │    └ Package/function version code (VB / VL / VS)
+ │    │   │ │  └ Temp grade: I = Industrial; no I = commercial
+ │    │   │ └ Sub-family letter (appended to preceding F, e.g. FS, FD, FI)
+ │    │   └ Generation letter: B -> C -> D -> E -> F progression
+ │    └ Base model: 8201 = 10/100 Mbps, 8211 = Gigabit
+ └ Realtek vendor identifier
 ```
 
 — **The base model fixes the speed**: `8201` is always 100M, `8211` is always 1G.

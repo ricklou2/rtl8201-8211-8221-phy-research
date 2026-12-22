@@ -1,4 +1,4 @@
-> [English](rtl8211e-register-manual.en.md) · [简体中文](rtl8211e-register-manual.md) · [**繁體中文**]
+> [English](rtl8211e-register-manual.en.md) · [简体中文](rtl8211e-register-manual.md) · [**繁體中文**](rtl8211e-register-manual.zh-Hant.md)
 
 ## 目錄
 
@@ -11,7 +11,7 @@
 7. [測試模式與診斷](#7-測試模式與診斷)
 8. [上電時序與復位](#8-上電時序與復位)
 9. [暫存器位址速查表](#9-暫存器位址速查表)
-10. [設定範例（命令可直接貼上）](#10-設定範例命令可直接貼上)
+10. [設定示例（命令可直接貼上）](#10-設定示例命令可直接貼上)
 
 ---
 
@@ -19,7 +19,7 @@
 
 ### 1.1 晶片定位與三封裝差異
 
-RTL8211E 是 Realtek 1G PHY，整合 10Base-T/100Base-TX/1000Base-T，支援 RGMII/GMII，自動協商、auto-MDIX、EEE、WOL、中斷。
+RTL8211E 是 Realtek 千兆 PHY，整合 10Base-T/100Base-TX/1000Base-T，支援 RGMII/GMII，自動協商、auto-MDIX、EEE、WOL、中斷。
 
 | 料號 | 封裝 | IO 電壓 | 備註 |
 |------|------|---------|------|
@@ -707,7 +707,7 @@ mdio eth1 write 0x1f 0x0000
 
 ---
 
-## 10. 設定範例（命令可直接貼上）
+## 10. 設定示例（命令可直接貼上）
 
 ### 10.1 確認身份
 

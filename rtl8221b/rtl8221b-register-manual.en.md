@@ -1,3 +1,5 @@
+> [**English**](rtl8221b-register-manual.en.md) · [简体中文](rtl8221b-register-manual.md) · [繁體中文](rtl8221b-register-manual.zh-Hant.md)
+
 > [**English**] · [简体中文](rtl8221b-register-manual.md) · [繁體中文](rtl8221b-register-manual.zh-Hant.md)
 
 ## Contents
@@ -83,7 +85,7 @@ mdio write <bus> <addr> 0x1f 0x0000
 mdio clause45 read  <bus> <addr> 31 0xa434
 mdio clause45 write <bus> <addr> 30 0x6a04 0x0503
 
-# read the ID
+# Read ID
 mdio clause45 read <bus> <addr> 1 0x0002
 mdio clause45 read <bus> <addr> 1 0x0003
 ```
@@ -2201,21 +2203,21 @@ RTCT is Realtek's proprietary TDR (time-domain reflectometry), which can tell wh
 **Full commands (offline, four pairs)**
 
 ```sh
-# start: clear done + select ABCD + enable
+# Start: clear done + select ABCD + enable
 mdio clause45 write <bus> <addr> 31 0xa422 0x00f1
 mdio clause45 read  <bus> <addr> 31 0xa422          # poll bit15=1
 
-# pair A length and status
+# Channel A length and status
 mdio clause45 write <bus> <addr> 31 0xa436 0x8029
 mdio clause45 read  <bus> <addr> 31 0xa438          # raw length, ×100/80 gives cm
 mdio clause45 write <bus> <addr> 31 0xa436 0x8027
 mdio clause45 read  <bus> <addr> 31 0xa438          # status, look up 0x60/48/50/42/44
 
-# other pairs: B=802D/802B, C=8031/802F, D=8035/8033
+# Other pairs: B=802D/802B, C=8031/802F, D=8035/8033
 ```
 
 ```sh
-# online 2.5G length
+# Online 2.5G length
 mdio clause45 read <bus> <addr> 31 0xacba           # (bit9:2)>>2 ×100
 ```
 

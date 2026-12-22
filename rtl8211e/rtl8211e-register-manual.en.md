@@ -1,3 +1,5 @@
+> [**English**](rtl8211e-register-manual.en.md) · [简体中文](rtl8211e-register-manual.md) · [繁體中文](rtl8211e-register-manual.zh-Hant.md)
+
 > [**English**] · [简体中文](rtl8211e-register-manual.md) · [繁體中文](rtl8211e-register-manual.zh-Hant.md)
 
 ## Contents
@@ -728,7 +730,7 @@ mdio eth1 read 0x01            # bit5=1 means complete
 ### 10.3 Force 100M full duplex
 
 ```bash
-mdio eth1 write 0x00 0x0100    # bit8=1, bit12=0, bit6=0/bit13=0 → 100M
+mdio eth1 write 0x00 0x0100    # bit8=1，bit12=0，bit6=0/bit13=0 → 100M
 ```
 
 ### 10.4 Configure RGMII delay (driver extension page 0xa4, no public bit table)
@@ -747,7 +749,7 @@ mdio eth1 write 0x1f 0x0007
 mdio eth1 write 0x1e 0x002d
 mdio eth1 write 0x18 0x0020    # ACCR bit5=1
 mdio eth1 write 0x1f 0x0000
-mdio eth1 write 0x10 0x0000    # PHYCR bit6=0, bit5=0 → MDI
+mdio eth1 write 0x10 0x0000    # PHYCR bit6=0，bit5=0 → MDI
 ```
 
 ### 10.6 Read the error counters

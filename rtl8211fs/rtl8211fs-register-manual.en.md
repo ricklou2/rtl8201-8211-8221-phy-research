@@ -1,3 +1,5 @@
+> [**English**](rtl8211fs-register-manual.en.md) · [简体中文](rtl8211fs-register-manual.md) · [繁體中文](rtl8211fs-register-manual.zh-Hant.md)
+
 > [**English**] · [简体中文](rtl8211fs-register-manual.md) · [繁體中文](rtl8211fs-register-manual.zh-Hant.md)
 
 ## Contents

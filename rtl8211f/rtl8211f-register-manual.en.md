@@ -1,3 +1,5 @@
+> [**English**](rtl8211f-register-manual.en.md) · [简体中文](rtl8211f-register-manual.md) · [繁體中文](rtl8211f-register-manual.zh-Hant.md)
+
 > [**English**] · [简体中文](rtl8211f-register-manual.md) · [繁體中文](rtl8211f-register-manual.zh-Hant.md)
 
 ## Contents
@@ -757,15 +759,15 @@ mdio eth1 read 0x01            # bit5=1 means complete
 ### 11.3 Force 100M full duplex
 
 ```bash
-mdio eth1 write 0x00 0x2100    # bit13=1, bit8=1, bit12=0
+mdio eth1 write 0x00 0x2100    # bit13=1，bit8=1，bit12=0
 ```
 
 ### 11.4 Configure RGMII TX/RX delay
 
 ```bash
 mdio eth1 write 0x1f 0x0d08
-mdio eth1 write 0x11 0x0100    # TXCR bit8=1, TX delay
-mdio eth1 write 0x15 0x0008    # RXCR bit3=1, RX delay
+mdio eth1 write 0x11 0x0100    # TXCR bit8=1 TX delay
+mdio eth1 write 0x15 0x0008    # RXCR bit3=1 RX delay
 mdio eth1 write 0x1f 0x0000
 ```
 
@@ -773,8 +775,8 @@ mdio eth1 write 0x1f 0x0000
 
 ```bash
 mdio eth1 write 0x1f 0x0d8c
-# example MAC 00:1c:c9:16:00:01, each WORD = MAC[2n+1]:MAC[2n]
-mdio eth1 write 0x10 0x1c00    # WORD0 = MAC[1]:MAC[0]
+# Example MAC 00:1c:c9:16:00:01, packed as WORD = MAC[2n+1]:MAC[2n]
+mdio eth1 write 0x10 0x1c00    # MAC WORD0 = MAC[1]:MAC[0]
 mdio eth1 write 0x11 0x16c9    # WORD1 = MAC[3]:MAC[2]
 mdio eth1 write 0x12 0x0100    # WORD2 = MAC[5]:MAC[4]
 mdio eth1 write 0x1f 0x0d8a

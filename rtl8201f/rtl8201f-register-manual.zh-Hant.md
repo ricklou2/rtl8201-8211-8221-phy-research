@@ -1,4 +1,4 @@
-> [English](rtl8201f-register-manual.en.md) · [简体中文](rtl8201f-register-manual.md) · [**繁體中文**]
+> [English](rtl8201f-register-manual.en.md) · [简体中文](rtl8201f-register-manual.md) · [**繁體中文**](rtl8201f-register-manual.zh-Hant.md)
 
 ## 目錄
 
@@ -10,8 +10,8 @@
 6. [MMD EEE 暫存器（Device 3/7，經 reg13/14 間接）](#6-mmd-eee-暫存器device-37經-reg1314-間接)
 7. [測試模式與診斷](#7-測試模式與診斷)
 8. [上電時序與復位](#8-上電時序與復位)
-9. [暫存器地址速查表](#9-暫存器地址速查表)
-10. [設定範例（命令可直接貼上）](#10-設定範例命令可直接貼上)
+9. [暫存器位址速查表](#9-暫存器位址速查表)
+10. [設定示例（命令可直接貼上）](#10-設定示例命令可直接貼上)
 
 ---
 
@@ -19,7 +19,7 @@
 
 ### 1.1 晶片定位與三封裝差異
 
-RTL8201F 系列是 Realtek 100M PHY，整合 10Base-T/100Base-TX，支援 auto-MDIX，MII/RMII 雙 MAC 介面。三個料號同 die、同 PHY ID、同一份 datasheet：
+RTL8201F 系列是 Realtek 百兆 PHY，整合 10Base-T/100Base-TX，支援 auto-MDIX，MII/RMII 雙 MAC 介面。三個料號同 die、同 PHY ID、同一份 datasheet：
 
 | 料號 | 封裝 | LED | co-layout |
 |------|------|-----|-----------|
@@ -28,7 +28,7 @@ RTL8201F 系列是 Realtek 100M PHY，整合 10Base-T/100Base-TX，支援 auto-M
 | RTL8201FN-VB-CG | 48-pin QFN | 3 | RTL8211D-VB / RTL8211E-VB / RTL8201EN |
 
 — 共性：MII/RMII、自動協商、auto-MDIX、自動極性校正、WOL（PMEB）、EEE（802.3az）、中斷、Link Down 省電。
-— 時脈：25MHz 外部晶振/OSC，支援 50MHz 外部 OSC 給 MAC；1.1V 核心由晶片內開關穩壓器產生，外部供 3.3V；0.11µm 製程。
+— 時脈：25MHz 外部晶振/OSC，支援 50MHz 外部 OSC 給 MAC；1.1V 核心由晶片內交換式穩壓器產生，外部供 3.3V；0.11µm 製程。
 
 ### 1.2 韌體情況
 
@@ -63,8 +63,8 @@ reg3 內部編碼：bit15:10 OUI_LSB=`110010`，bit9:4 Model Number=`000001`，b
 | 欄位 | ST | OP | PHYAD | REGAD | TA | DATA |
 |------|----|----|-------|-------|----|----|
 | 長度 | 2 | 2 | 5 | 5 | 2 | 16 |
-| 讀 | 01 | 10 | 地址 | 地址 | Z0 | 資料 |
-| 寫 | 01 | 01 | 地址 | 地址 | 10 | 資料 |
+| 讀 | 01 | 10 | 位址 | 位址 | Z0 | 資料 |
+| 寫 | 01 | 01 | 位址 | 位址 | 10 | 資料 |
 
 — ST=01 為 C22；OP=10 讀、01 寫；資料 16 bit。
 
@@ -89,8 +89,8 @@ mdio eth1 write 0x1f 0x00     # 回到 Page 0
 ### 2.3 MMD 間接訪問（C45 over C22）
 
 — Page 0 的 **reg13 MACR（MMD Access Control）** 與 **reg14 MAADR（MMD Access Address Data）** 提供 MMD 訪問，用於 EEE 暫存器（Device 3/7）。
-— Function 欄位（reg13 bit15:14）：00=地址模式，01=資料（無自增），10=資料（讀寫均自增），11=資料（僅寫自增）。
-— 流程：寫 MACR=00 + DEVAD，寫 MAADR 建立地址；再寫 MACR=01 + DEVAD，透過 MAADR 讀寫資料。
+— Function 欄位（reg13 bit15:14）：00=位址模式，01=資料（無自增），10=資料（讀寫均自增），11=資料（僅寫自增）。
+— 流程：寫 MACR=00 + DEVAD，寫 MAADR 建立位址；再寫 MACR=01 + DEVAD，透過 MAADR 讀寫資料。
 
 ### 2.4 訪問型別
 
@@ -239,20 +239,20 @@ mdio eth1 read 0x06
 
 | Bit | 名稱 | 型別 | 預設 | 描述 |
 |:---:|------|:---:|:---:|------|
-| 15:14 | Function | WO | 00 | 00=地址，01=資料無自增，10=資料讀寫自增，11=資料僅寫自增 |
+| 15:14 | Function | WO | 00 | 00=位址，01=資料無自增，10=資料讀寫自增，11=資料僅寫自增 |
 | 13:5 | RSVD | RO | 000000000 | 保留 |
-| 4:0 | DEVAD | WO | 00000 | MMD 裝置地址（3、7） |
+| 4:0 | DEVAD | WO | 00000 | MMD 裝置位址（3、7） |
 
 ```bash
 mdio eth1 read 0x0d
-mdio eth1 write 0x0d 0x0003   # 地址模式，DEVAD=3
+mdio eth1 write 0x0d 0x0003   # 位址模式，DEVAD=3
 ```
 
 ### 3.9 Register 14 — MAADR（MMD Access Address Data，Table 19）
 
 | Bit | 名稱 | 型別 | 預設 | 描述 |
 |:---:|------|:---:|:---:|------|
-| 15:0 | Address Data | RW | 0x0000 | 地址模式=MMD 暫存器地址；資料模式=讀寫資料 |
+| 15:0 | Address Data | RW | 0x0000 | 位址模式=MMD 暫存器位址；資料模式=讀寫資料 |
 
 ```bash
 mdio eth1 read 0x0e
@@ -583,11 +583,11 @@ mdio eth1 write 0x1f 0x00
 
 ---
 
-## 9. 暫存器地址速查表
+## 9. 暫存器位址速查表
 
 ### 9.1 Page 0
 
-| 地址 | 縮寫 | 名稱 | 型別 |
+| 位址 | 縮寫 | 名稱 | 型別 |
 |------|------|------|------|
 | 0x00 | BMCR | Basic Mode Control | RW |
 | 0x01 | BMSR | Basic Mode Status | RO |
@@ -605,7 +605,7 @@ mdio eth1 write 0x1f 0x00
 
 ### 9.2 Page 4 / Page 7
 
-| 頁 | 暫存器 | 地址 | 名稱 |
+| 頁 | 暫存器 | 位址 | 名稱 |
 |:---:|------|------|------|
 | 4 | 16 | 0x10 | EEE Capability Enable |
 | 4 | 21 | 0x15 | EEE Capability |
@@ -629,7 +629,7 @@ mdio eth1 write 0x1f 0x00
 
 ---
 
-## 10. 設定範例（命令可直接貼上）
+## 10. 設定示例（命令可直接貼上）
 
 ### 10.1 確認身份
 

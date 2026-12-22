@@ -1,4 +1,4 @@
-> [English](rtl8201-rtl8211-family-comparison.en.md) · **简体中文** · [繁體中文](rtl8201-rtl8211-family-comparison.zh-Hant.md)
+> [English](rtl8201-rtl8211-family-comparison.en.md) · [**简体中文**](rtl8201-rtl8211-family-comparison.md) · [繁體中文](rtl8201-rtl8211-family-comparison.zh-Hant.md)
 
 ## 1. 一分钟看懂命名
 

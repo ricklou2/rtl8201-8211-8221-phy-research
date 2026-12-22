@@ -1,4 +1,4 @@
-> [English](rtl8201cp-register-manual.en.md) · [简体中文](rtl8201cp-register-manual.md) · [**繁體中文**]
+> [English](rtl8201cp-register-manual.en.md) · [简体中文](rtl8201cp-register-manual.md) · [**繁體中文**](rtl8201cp-register-manual.zh-Hant.md)
 
 ## 目錄
 
@@ -8,8 +8,8 @@
 4. [私有 / 擴充暫存器（16–19、25）](#4-私有--擴充暫存器161925)
 5. [測試模式與診斷](#5-測試模式與診斷)
 6. [上電時序與復位](#6-上電時序與復位)
-7. [暫存器地址速查表](#7-暫存器地址速查表)
-8. [設定範例（命令可直接貼上）](#8-設定範例命令可直接貼上)
+7. [暫存器位址速查表](#7-暫存器位址速查表)
+8. [設定示例（命令可直接貼上）](#8-設定示例命令可直接貼上)
 
 ---
 
@@ -17,8 +17,8 @@
 
 ### 1.1 晶片定位
 
-— RTL8201CP 是 Realtek 經典 100M PHY，單晶片整合 10Base-T 與 100Base-TX/100Base-FX，48-pin，用於 10/100M 快速乙太網路。
-— 物理層功能：4B/5B 編解碼、加擾/解擾（Scrambling/De-scrambling）、NRZ→NRZI→MLT-3 轉換、時脈與資料恢復、自我調整等化（Adaptive Equalization）、自動極性修正。
+— RTL8201CP 是 Realtek 經典百兆 PHY，單晶片整合 10Base-T 與 100Base-TX/100Base-FX，48-pin，用於 10/100M 快速乙太網路。
+— 物理層功能：4B/5B 編解碼、加擾/解擾（Scrambling/De-scrambling）、NRZ→NRZI→MLT-3 轉換、時脈與資料恢復、自適應均衡（Adaptive Equalization）、自動極性校正。
 — MAC 介面：**MII（18 訊號，25MHz/2.5MHz）**，並支援 **7 線 SNI（Serial Network Interface，僅 10Mbps）**。
 — 支援 IEEE 802.3u clause 28 自動協商（NWay）、流控（PAUSE）、auto crossover、硬體/MDIO 可設定速率/雙工/協商能力。
 — 光纖模式下支援遠端故障指示 FEFI（Far End Fault Indication）。
@@ -57,11 +57,11 @@ MDIO 一幀 64 個 MDC 週期，欄位順序：
 | 欄位 | ST | OP | PHYAD | REGAD | TA | DATA |
 |------|----|----|-------|-------|----|----|
 | 長度 | 2 | 2 | 5 | 5 | 2 | 16 |
-| 讀 | 01 | 10 | 地址 | 地址 | Z0 | 資料 |
-| 寫 | 01 | 01 | 地址 | 地址 | 10 | 資料 |
+| 讀 | 01 | 10 | 位址 | 位址 | Z0 | 資料 |
+| 寫 | 01 | 01 | 位址 | 位址 | 10 | 資料 |
 
 — ST=01 表示 Clause 22；OP=10 讀、OP=01 寫。
-— PHYAD 由 strap 決定（PHYAD[4:0]，與 LED 腳位複用），REGAD 為暫存器地址（0–31）。
+— PHYAD 由 strap 決定（PHYAD[4:0]，與 LED 腳位複用），REGAD 為暫存器位址（0–31）。
 — 資料寬度固定 16 bit。
 
 ### 2.2 訪問型別
@@ -72,16 +72,16 @@ MDIO 一幀 64 個 MDC 週期，欄位順序：
 | RW | Read/Write 讀寫 |
 | RC | Read-Cleared 讀後清零 |
 | LH | Latch High 鎖存高（故障狀態保持，讀後更新） |
-| SC | Self-Clearing 自清零（寫 1 觸發後自動回 0） |
+| SC | Self-Clearing 自清除（寫 1 觸發後自動回 0） |
 
 ### 2.3 無分頁機制
 
-— RTL8201CP **沒有頁選擇暫存器**（沒有 0x1F PAGE_SEL），所有暫存器直接透過 5 bit REGAD 定址，地址 0–31。
-— 其中 16/17/18/19/25 是 Realtek 私有/擴充暫存器，仍在同一地址空間，無需切頁。
+— RTL8201CP **沒有頁選擇暫存器**（沒有 0x1F PAGE_SEL），所有暫存器直接透過 5 bit REGAD 定址，位址 0–31。
+— 其中 16/17/18/19/25 是 Realtek 私有/擴充暫存器，仍在同一位址空間，無需切頁。
 
 ### 2.4 裝置上的訪問命令
 
-前提：核心啟用 `CONFIG_MDIO_BUS` / mdio-netlink，使用者態有 `mdio` 工具。以下 `eth1` 為 MAC 對應的 netdev，PHY 地址以 `0` 為例，實際按匯流排與 PHYAD 替換。
+前提：核心啟用 `CONFIG_MDIO_BUS` / mdio-netlink，使用者態有 `mdio` 工具。以下 `eth1` 為 MAC 對應的 netdev，PHY 位址以 `0` 為例，實際按匯流排與 PHYAD 替換。
 
 ```bash
 # 讀暫存器（C22）
@@ -118,7 +118,7 @@ ethtool --phy-statistics eth1
 
 | Bit | 名稱 | 型別 | 預設 | 描述 |
 |:---:|------|:---:|:---:|------|
-| 15 | Reset | RW, SC | 0 | 1=軟復位，把所有暫存器恢復預設；自清零。0=正常 |
+| 15 | Reset | RW, SC | 0 | 1=軟復位，把所有暫存器恢復預設；自清除。0=正常 |
 | 14 | Loopback | RW | 0 | 1=使能回路，傳送 nibble TXD[3:0] 路由到接收資料通路；0=正常 |
 | 13 | Spd_Set | RW | 0 | 速率選擇：1=100Mbps，0=10Mbps。協商完成後反映速率狀態；100Base-FX 模式下只讀 |
 | 12 | Auto Negotiation Enable | RW | 1 | 1=使能 NWay；0=關閉，由 bit13、bit8 決定速率/雙工。100Base-FX 下只讀 |
@@ -306,7 +306,7 @@ mdio eth1 read 0x13
 | Bit | 名稱 | 型別 | 預設 | 描述 |
 |:---:|------|:---:|:---:|------|
 | 15:12 | Test | — | — | 內部測試保留 |
-| 11:7 | PHYAD[4:0] | RO | 00001 | 回讀外部 PHY 地址設定腳位（strap）鎖存的 PHY 地址 |
+| 11:7 | PHYAD[4:0] | RO | 00001 | 回讀外部 PHY 位址設定腳位（strap）鎖存的 PHY 位址 |
 | 6:2 | Test | — | — | 內部測試保留 |
 | 1 | LINK10 | RO | 0 | 1=10Base-T 鏈路建立，0=未建立 |
 | 0 | LINK100 | RO | 0 | 1=100Base-FX 或 100Base-TX 鏈路建立，0=未建立 |
@@ -376,12 +376,12 @@ mdio eth1 read 0x19
 
 ### 6.3 軟體復位
 
-— 寫 BMCR bit15=1 觸發軟復位，該位自清零，復位期間所有暫存器恢復預設。
+— 寫 BMCR bit15=1 觸發軟復位，該位自清除，復位期間所有暫存器恢復預設。
 
 ### 6.4 上電 strap 鎖存
 
-— 上電/復位時，PHYAD[4:0]（與 LED 腳位複用）等設定被鎖存，決定預設 PHY 地址與工作模式。
-— reg25 bit11:7 可回讀 strap 鎖存的 PHY 地址。
+— 上電/復位時，PHYAD[4:0]（與 LED 腳位複用）等設定被鎖存，決定預設 PHY 位址與工作模式。
+— reg25 bit11:7 可回讀 strap 鎖存的 PHY 位址。
 
 ### 6.5 電源反饋腳位
 
@@ -389,9 +389,9 @@ mdio eth1 read 0x19
 
 ---
 
-## 7. 暫存器地址速查表
+## 7. 暫存器位址速查表
 
-| 地址 | 縮寫 | 名稱 | 型別 |
+| 位址 | 縮寫 | 名稱 | 型別 |
 |------|------|------|------|
 | 0x00 | BMCR | Basic Mode Control | RW |
 | 0x01 | BMSR | Basic Mode Status | RO |
@@ -408,7 +408,7 @@ mdio eth1 read 0x19
 
 ---
 
-## 8. 設定範例（命令可直接貼上）
+## 8. 設定示例（命令可直接貼上）
 
 ### 8.1 確認晶片身份
 
@@ -455,5 +455,5 @@ mdio eth1 read 0x19    # Test：bit0=100M link，bit1=10M link
 ### 8.7 軟復位
 
 ```bash
-mdio eth1 write 0x00 0x8000   # bit15=1，自清零
+mdio eth1 write 0x00 0x8000   # bit15=1，自清除
 ```

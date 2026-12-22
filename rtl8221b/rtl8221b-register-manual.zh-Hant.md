@@ -1,4 +1,4 @@
-> [English](rtl8221b-register-manual.en.md) · [簡體中文](rtl8221b-register-manual.md) · [**繁體中文**]
+> [English](rtl8221b-register-manual.en.md) · [简体中文](rtl8221b-register-manual.md) · [**繁體中文**](rtl8221b-register-manual.zh-Hant.md)
 
 ## 目錄
 
@@ -117,7 +117,7 @@ mdio clause45 read <bus> <addr> 1 0x0003
 bit6/13 編碼：11=1000M，01=100M，00=10M。
 
 ```sh
-mdio clause45 write <bus> <addr> 1 0x0000 0x9400   # 1G+本地回路
+mdio clause45 write <bus> <addr> 1 0x0000 0x9400   # 千兆+本地回路
 mdio clause45 read  <bus> <addr> 1 0x0000
 ```
 
@@ -357,8 +357,8 @@ mdio clause45 read <bus> <addr> 7 0x0001
 | 12 | XNP | 0 | 擴充下一頁 |
 | 11 | Asymmetric PAUSE | 0 | 非對稱暫停 |
 | 10 | PAUSE | 0 | 暫停幀 |
-| 8 | 100 Full | 1 | 100M全雙工 |
-| 7 | 100 Half | 1 | 100M半雙工 |
+| 8 | 100 Full | 1 | 百兆全雙工 |
+| 7 | 100 Half | 1 | 百兆半雙工 |
 | 6 | 10 Full | 1 | 10M 全雙工 |
 | 5 | 10 Half | 1 | 10M 半雙工 |
 | 4:0 | Selector | `00001` | IEEE 802.3 |
@@ -509,8 +509,8 @@ mdio clause45 read  <bus> <addr> 30 0x7581
 |:---:|------|------|
 | 14 | EEE Ability | 當前速率 EEE |
 | 13:12 | Speed_h | 與 bit1:0 組合 |
-| 11 | 1000M EEE | 1G EEE |
-| 10 | 100M EEE | 100M EEE |
+| 11 | 1000M EEE | 千兆 EEE |
+| 10 | 100M EEE | 百兆 EEE |
 | 9 | AN fault | 協商故障 |
 | 8 | Master mode | 主模式 |
 | 7 | AN enable | 自協商 |
@@ -575,7 +575,7 @@ mdio clause45 write <bus> <addr> 30 0x6f11 0x8020
 
 ### 31.0xA400 FEDCR
 
-- bit8 = Duplex（0=半雙工，1=全雙工），強制100M/10M 時有效。
+- bit8 = Duplex（0=半雙工，1=全雙工），強制百兆/10M 時有效。
 
 ```sh
 mdio clause45 write <bus> <addr> 31 0xa400 0x0100
@@ -633,17 +633,17 @@ mdio clause45 read  <bus> <addr> 31 0xa410
 | Bit | 名稱 | 說明 |
 |:---:|------|------|
 | 15:13 | Giga Test Mode | 000 正常，001 TM1，010 TM2，011 TM3，100 TM4 |
-| 9 | 1000 Full Duplex | 通告1G全雙工 |
+| 9 | 1000 Full Duplex | 通告千兆全雙工 |
 
-> 1G測試模式的寫入值與用途見 [8.3](#83-完整-ieee-測試模式原廠-dal)。
+> 千兆測試模式的寫入值與用途見 [8.3](#83-完整-ieee-測試模式原廠-dal)。
 
 ```sh
-mdio clause45 write <bus> <addr> 31 0xa412 0x0200   # 通告1G全雙工
+mdio clause45 write <bus> <addr> 31 0xa412 0x0200   # 通告千兆全雙工
 ```
 
 ### 31.0xA414 GANLPAR
 
-- bit11 = 對端1G全雙工，bit10 = 半雙工（RO）。
+- bit11 = 對端千兆全雙工，bit10 = 半雙工（RO）。
 
 ```sh
 mdio clause45 read <bus> <addr> 31 0xa414
@@ -2234,7 +2234,7 @@ mdio clause45 read <bus> <addr> 31 0xacba           # (bit9:2)>>2 ×100
 | `0xC400` | TM6 | 測試模式 6 |
 | `0x0000` | 退出 | 恢復正常 |
 
-**1G測試 — MMD31 `0xA412` bit15:13**
+**千兆測試 — MMD31 `0xA412` bit15:13**
 
 | 寫入值 | 測試項 | 用途 |
 |:---:|------|------|
@@ -2318,7 +2318,7 @@ mdio clause45 read  <bus> <addr> 31 0xd8a2
 | 直接暫存器（速率/自協商/EEE/LED/中斷/PTP） | 有 | 有 | 有 |
 | 間接視窗 0xA436/0xA438 | 未展開 | 部分 | 完整 |
 | RTCT 線纜診斷 | 未列 | 不支援 | 支援 |
-| 2.5G/1G測試模式 | 部分 | 部分 | 完整 |
+| 2.5G/千兆測試模式 | 部分 | 部分 | 完整 |
 | 額外 VEND1 暫存器 | 未列 | 不支援 | 完整 |
 | WOL 暫存器組 | 功能描述 | 部分 | 完整 |
 
