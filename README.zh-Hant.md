@@ -29,7 +29,9 @@ PHY 看起來很簡單，直到鏈路以錯誤速率起來、LED 不亮，或新
 | `rtl8211f/` | RTL8211F | 10/100/1000M | 613 行 |
 | `rtl8211fs/` | RTL8211FS | 10/100/1000M | 607 行 |
 | `rtl8221b/` | RTL8221B | 2.5G / 1G / 100M | 2063 行 |
-| `rtl8201-rtl8211-family-comparison.md` | 上述全部 | — | 178 行 |
+| `rtl8201-rtl8211-family-comparison.md` | 上述全部 | — | 231 行 |
+
+對比文件有三個語言版本：`rtl8201-rtl8211-family-comparison.md`（簡體）、`.en.md`（英文）、`.zh-Hant.md`（繁體）。六份單顆晶片暫存器手冊目前仍是中文。
 
 ## 家族對照表
 
