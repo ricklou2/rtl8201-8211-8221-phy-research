@@ -1,3 +1,5 @@
+> [English](rtl8201f-register-manual.en.md) · [**简体中文**] · [繁體中文](rtl8201f-register-manual.zh-Hant.md)
+
 ## 目录
 
 1. [概述与固件](#1-概述与固件)
